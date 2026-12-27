@@ -40,6 +40,8 @@ VCPU 是闭源的引擎内核，`trace/` 则是它上面一层**开源**的示�
 - `libs/arm64-v8a/libvcpu.a` **/** `libvcpu.so` —— 闭源二进制资产：**VCPU + Unicorn 引擎合并、已去除全部内部符号，仅暴露** `vc_*` **等接口**。`.a` 供 trace 静态嵌入、`.so` 供直接用裸 VCPU API 者动态加载。
 - **两种用法**：①克隆即用——直接用 `libs/prebuilt/arm64-v8a/libtrace.so` + `include/*.h`；②改 trace 源码后 `NDK=/path bash trace/build_trace.sh` 重编 `libtrace.so`（只需开源 trace 源 + 现成 `libvcpu.a`）。
 
+> **提示**：VCPU 运行时会留下两块带名字的匿名映射 —— `[anon:unicorn-tcg]`（128 MB 翻译代码缓冲，rwxp）与 `[anon:unicorn-jit]`（4 KB 跳板页，r-xp）。需要减少内存特征时，建议在内核/内存视图中隐藏这两段。
+
 ---
 
 ## 快速上手

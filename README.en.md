@@ -40,6 +40,8 @@ Public headers (**separated**): `include/vcpu.h` (VCPU core API) + `include/trac
 - `libs/arm64-v8a/libvcpu.a` **/** `libvcpu.so` — closed-source binary assets: **the VCPU + Unicorn engine merged together, with all internal symbols stripped, exposing only the** `vc_*` **interfaces.** The `.a` is for static embedding into trace; the `.so` is for those who load the raw VCPU API dynamically.
 - **Two ways to use it:** ① clone and go — use `libs/prebuilt/arm64-v8a/libtrace.so` + `include/*.h` directly; ② after editing the trace source, run `NDK=/path bash trace/build_trace.sh` to rebuild `libtrace.so` (needs only the open-source trace source + the ready-made `libvcpu.a`).
 
+> **Note**: at runtime the VCPU leaves two named anonymous mappings in memory — `[anon:unicorn-tcg]` (128 MB translation code buffer, rwxp) and `[anon:unicorn-jit]` (4 KB trampoline page, r-xp). If you need to reduce memory-visible fingerprints, hide these two segments in the kernel / memory view.
+
 ---
 
 ## Quick start
